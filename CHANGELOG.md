@@ -1,5 +1,10 @@
 # 1.2.0
 
+## 2026-12-31
+
+1. [](#improved)
+   * Removed the duplicate example-site folder; the Grav demo content remains available in `_demo/`.
+
 ## 2026-12-30
 
 1. [](#new)

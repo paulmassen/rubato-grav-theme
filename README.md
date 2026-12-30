@@ -7,7 +7,7 @@ An editorial blog theme for Grav, inspired by Rubato’s visual identity: warm g
 1. Copy the rubato-grav-theme folder into your Grav site’s user/themes/ directory.
 2. In user/config/system.yaml, set pages.theme to rubato-grav-theme.
 3. Create a journal page using the Journal template, then add child pages using the Article template.
-4. Copy the Markdown pages in example-site/user/pages/01.blog/ into your journal page, or write your own content.
+4. The optional demo pages are available in _demo/pages/01.blog/; you can also write your own content.
 
 The Grav site title is used as the default header name. Theme settings can override it, change the journal path and label, add a header action link, and upload a logo, favicon or Apple touch icon. The journal page has editable intro text and an optional feature block. Articles use Grav Markdown and provide fields for category, summary, cover image, image caption and author.
 
@@ -20,7 +20,7 @@ The Grav site title is used as the default header name. Theme settings can overr
 - blueprints.yaml: theme settings, including logo and browser icons.
 - css/theme.css: responsive visual styles.
 - images/favicon.svg: default favicon used when no custom icon is uploaded.
-- example-site/: a journal page and two generic sample articles.
+- _demo/pages/01.blog/: optional Grav demo content with a journal page and two generic sample articles.
 
 ## Browser icons and logo
 
