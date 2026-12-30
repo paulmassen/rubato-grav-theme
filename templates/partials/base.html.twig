@@ -35,11 +35,10 @@
   <meta property="og:site_name" content="{{ site_title|e }}">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#e8e2d4">
+  <link rel="preload" href="{{ url('theme://fonts/archivo-black-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url('theme://fonts/schibsted-grotesk-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="{{ favicon_type }}" href="{{ favicon_url }}">
   {% if apple_icon_file %}<link rel="apple-touch-icon" href="{{ url('theme://images/favicon/' ~ apple_icon_file) }}">{% endif %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   {% do assets.addCss('theme://css/theme.css', 100) %}
   {{ assets.css()|raw }}
   {% block head %}{% endblock %}
@@ -60,6 +59,7 @@
     <a href="{{ base_url_absolute }}{{ journal_url }}">{{ journal_label|e }} <span aria-hidden="true">↗</span></a>
   </footer>
   {% do assets.addJs('theme://js/site.js', {group:'bottom'}) %}
+  {{ assets.js()|raw }}
   {{ assets.js('bottom')|raw }}
 </body>
 </html>

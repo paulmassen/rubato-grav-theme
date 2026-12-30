@@ -28,7 +28,7 @@ Open Configuration → Themes → Rubato Blog. Upload a PNG, SVG or ICO file und
 
 ## Customization
 
-Site-wide identity and navigation settings are in Configuration → Themes → Rubato Blog. Home page copy and the optional feature block are edited on the journal page itself. No plugins are required. The theme loads its fonts from Google Fonts; replace the font link in templates/partials/base.html.twig if you prefer to host them locally.
+Site-wide identity and navigation settings are in Configuration → Themes → Rubato Blog. Home page copy and the optional feature block are edited on the journal page itself. No plugins are required. Archivo Black and Schibsted Grotesk are bundled locally in WOFF2 format under fonts/. Their OFL license texts are included beside them.
 
 ## Grav Repository listing
 

@@ -1,3 +1,5 @@
+@font-face { font-family: "Archivo Black"; src: url("../fonts/archivo-black-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap; }
 :root {
   color-scheme: light;
   --paper: #e8e2d4; --ink: #121212; --ink-soft: #3a372f; --rule: #12121214;
