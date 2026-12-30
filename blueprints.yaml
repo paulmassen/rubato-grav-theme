@@ -1,0 +1,89 @@
+name: Rubato Blog
+slug: rubato-grav-theme
+type: theme
+version: 1.2.0
+description: "A customizable editorial Grav theme inspired by Rubato's visual identity."
+icon: newspaper-o
+author:
+  name: Rubato
+  email: hello@rubato.video
+  url: https://rubato.video
+homepage: https://rubato.video
+demo: https://rubato.video
+keywords: grav, theme, blog, editorial
+license: MIT
+compatibility:
+  grav: ['2.0']
+dependencies:
+  - { name: grav, version: '>=2.0.0' }
+form:
+  validation: loose
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        settings:
+          type: tab
+          title: Journal identity
+          fields:
+            brand_name:
+              type: text
+              label: Header site name
+              help: Replaces the Grav site title in the header; leave blank to use the general site title.
+            journal_url:
+              type: text
+              label: Journal path
+              help: Internal path to the journal page, for example /blog or /journal.
+              default: /blog
+            journal_label:
+              type: text
+              label: Journal navigation label
+              help: Text for the navigation link to the journal page.
+              default: Journal
+            header_cta_label:
+              type: text
+              label: Header action text
+              help: Text for an optional header link; leave blank to hide it.
+            header_cta_url:
+              type: text
+              label: Header action URL
+              help: Internal or external URL for the optional header link; the link stays hidden when its text is blank.
+            footer_note:
+              type: textarea
+              label: Footer note
+              help: Short sentence shown beside the site name; leave blank to use the generic text.
+              rows: 2
+            logo_section:
+              type: section
+              title: Site logo and browser icons
+              underline: true
+            custom_logo:
+              type: file
+              label: Site logo
+              help: Optional image shown in the header and footer instead of the text site name. Upload an SVG, PNG or WebP file; a wide logo in a light color on a transparent background works best.
+              destination: 'theme://images/logo'
+              multiple: false
+              accept:
+                - image/svg+xml
+                - image/png
+                - image/webp
+            custom_favicon:
+              type: file
+              label: Favicon
+              help: Upload a PNG, SVG or ICO file. If blank, the theme's included SVG favicon is used.
+              filesize: 0.1
+              destination: 'theme://images/favicon'
+              multiple: false
+              accept:
+                - image/png
+                - image/svg+xml
+                - .ico
+            apple_touch_icon:
+              type: file
+              label: Apple touch icon
+              help: Optional PNG icon used when someone saves the site to an iPhone or iPad home screen. A 180 × 180 px image is recommended.
+              destination: 'theme://images/favicon'
+              multiple: false
+              accept:
+                - image/png

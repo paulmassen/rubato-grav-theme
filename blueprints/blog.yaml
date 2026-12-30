@@ -1,0 +1,103 @@
+title: Journal
+'@extends': default
+child_type: item
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            content:
+              unset@: true
+            header.media_order:
+              unset@: true
+            editorial_section:
+              type: section
+              title: Journal introduction
+              underline: true
+            header.description:
+              type: textarea
+              label: Journal description
+              help: Used in search results and link previews when provided.
+              rows: 3
+            header.intro_kicker:
+              type: text
+              label: Small heading above the main title
+              help: Shown at the top of the page; leave blank to use “Journal / Field notes”.
+            header.intro_title:
+              type: text
+              label: First line of the main title
+              help: First line of the large home page title; leave blank to show “Ideas to”.
+            header.intro_accent:
+              type: text
+              label: Second line of the main title
+              help: Second line, shown in the accent color; leave blank to show “keep in motion.”
+            header.intro_text:
+              type: textarea
+              label: Introductory text
+              help: Shown beside the main title; leave blank to use the generic text.
+              rows: 3
+            header.index_code:
+              type: text
+              label: Short marker
+              help: Short code shown in the index row below the introduction; for example J—01.
+            header.index_label:
+              type: text
+              label: Center index label
+              help: Text shown in the center of the index row; leave blank to show “Essays & ideas”.
+            header.index_note:
+              type: text
+              label: Final index note
+              help: Text shown at the right of the index row; leave blank to show “Worth another read”.
+            header.latest_kicker:
+              type: text
+              label: Label above recent articles
+              help: Small label above the recent articles section; leave blank to show “Explore”.
+            header.latest_title:
+              type: text
+              label: Recent articles heading
+              help: Heading for the recent articles section; leave blank to show “Latest articles”.
+            promo_section:
+              type: section
+              title: Optional feature block
+              underline: true
+            header.promo_kicker:
+              type: text
+              label: Feature block eyebrow
+              help: Small heading above the feature title; leave blank to show “Go further”.
+            header.promo_title:
+              type: text
+              label: Feature block title
+              help: The block appears only when both a title and body are provided; leave blank to hide it.
+            header.promo_text:
+              type: textarea
+              label: Feature block text
+              help: Shown in the dark block below the article list; leave blank to hide the block.
+              rows: 3
+            header.promo_label:
+              type: text
+              label: Feature link text
+              help: Text shown on the button; the button appears only when both its text and URL are provided.
+            header.promo_url:
+              type: text
+              label: Feature link URL
+              help: Internal or external button URL; leave blank to hide the button.
+            collection_section:
+              type: section
+              title: Journal articles
+              underline: true
+            header.content.items:
+              type: hidden
+              default: '@self.children'
+            header.content.limit:
+              type: hidden
+              default: 10
+            header.content.pagination:
+              type: hidden
+              default: true
+            header.content.order.by:
+              type: hidden
+              default: date
+            header.content.order.dir:
+              type: hidden
+              default: desc

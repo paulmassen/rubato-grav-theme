@@ -1,0 +1,33 @@
+{% extends 'partials/base.html.twig' %}
+{% set articles = page.collection() %}
+{% block body %}
+<main id="content" class="page-shell blog-home">
+  <section class="blog-intro">
+    <p class="section-label"><span class="signal-dot"></span> {{ page.header.intro_kicker|default('Journal / Field notes')|e }}</p>
+    <h1>{{ page.header.intro_title|default('Ideas to')|e }}<br><span>{{ page.header.intro_accent|default('keep in motion.')|e }}</span></h1>
+    <p class="intro-copy">{{ page.header.intro_text|default('Stories, practical advice and discoveries to move your projects forward.')|e }}</p>
+    <div class="intro-index" aria-hidden="true"><span>{{ page.header.index_code|default('J—01')|e }}</span><span>{{ page.header.index_label|default('Essays & ideas')|e }}</span><span>{{ page.header.index_note|default('Worth another read')|e }}</span></div>
+  </section>
+  {% if articles|length %}
+    {% set featured = articles|first %}
+    <section class="featured-section" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="visually-hidden">Featured article</h2>
+      {% include 'partials/article-card.html.twig' with {article: featured, featured: true} %}
+    </section>
+    {% if articles|length > 1 %}
+      <section class="latest-section" aria-labelledby="latest-heading">
+        <div class="section-heading"><p class="section-label">{{ page.header.latest_kicker|default('Explore')|e }}</p><h2 id="latest-heading">{{ page.header.latest_title|default('Latest articles')|e }}<span>.</span></h2></div>
+        <div class="article-grid">
+          {% for article in articles|slice(1) %}{% include 'partials/article-card.html.twig' with {article: article, featured: false} %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if config.plugins.pagination.enabled and articles.params.pagination %}<nav class="pagination" aria-label="Pagination">{{ articles.params.pagination|raw }}</nav>{% endif %}
+  {% else %}
+    <section class="empty-state"><span class="empty-number">01</span><h2>Your first article goes here.</h2><p>Add child pages to this journal page to get started.</p></section>
+  {% endif %}
+  {% if page.header.promo_title and page.header.promo_text %}
+  <aside class="promo-callout"><div><p class="section-label">{{ page.header.promo_kicker|default('Go further')|e }}</p><h2>{{ page.header.promo_title|e }}<span>.</span></h2><p>{{ page.header.promo_text|e }}</p></div>{% if page.header.promo_url and page.header.promo_label %}<a class="button-link" href="{{ page.header.promo_url|e }}">{{ page.header.promo_label|e }} <span aria-hidden="true">↗</span></a>{% endif %}</aside>
+  {% endif %}
+</main>
+{% endblock %}

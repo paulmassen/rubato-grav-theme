@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ grav.language.getActive ?: grav.config.site.default_lang|default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set site_title = theme_var('brand_name')|default(config.site.title|default('Journal')) %}
+  {% set journal_url = theme_var('journal_url')|default('/blog') %}
+  {% set journal_label = theme_var('journal_label')|default('Journal') %}
+  {% set cta_label = theme_var('header_cta_label')|default('') %}
+  {% set cta_url = theme_var('header_cta_url')|default('') %}
+  {% set footer_note = theme_var('footer_note')|default('A space for ideas, stories and discoveries.') %}
+  {% set description = page.header.description|default(page.header.summary|default(page.summary(160, true)|striptags)) %}
+  {% set logo = theme_var('custom_logo') %}
+  {% set logo_first = (logo is iterable and logo|length > 0) ? logo|first : null %}
+  {% set logo_file = logo_first.name|default(null) %}
+  {% set social_image = page.media[page.header.cover]|default(page.media.images|first) %}
+  {% set favicon = theme_var('custom_favicon') %}
+  {% set favicon_first = (favicon is iterable and favicon|length > 0) ? favicon|first : null %}
+  {% set favicon_file = favicon_first.name|default(null) %}
+  {% set favicon_ext = favicon_file ? favicon_file|split('.')|last|lower : 'svg' %}
+  {% set favicon_type = {'svg': 'image/svg+xml', 'ico': 'image/x-icon', 'png': 'image/png'}[favicon_ext]|default('image/png') %}
+  {% set favicon_url = favicon_file ? url('theme://images/favicon/' ~ favicon_file) : url('theme://images/favicon.svg') %}
+  {% set apple_icon = theme_var('apple_touch_icon') %}
+  {% set apple_icon_first = (apple_icon is iterable and apple_icon|length > 0) ? apple_icon|first : null %}
+  {% set apple_icon_file = apple_icon_first.name|default(null) %}
+  <title>{% if page.title %}{{ page.title|e }} · {% endif %}{{ site_title|e }}</title>
+  {% if description %}<meta name="description" content="{{ description|striptags|trim|e }}">{% endif %}
+  <link rel="canonical" href="{{ page.url(true, true) }}">
+  <meta property="og:type" content="{% if page.template == 'item' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title|e }} · {% endif %}{{ site_title|e }}">
+  {% if description %}<meta property="og:description" content="{{ description|striptags|trim|e }}">{% endif %}
+  <meta property="og:url" content="{{ page.url(true, true) }}">
+  <meta name="twitter:card" content="{% if social_image %}summary_large_image{% else %}summary{% endif %}">
+  {% if social_image %}<meta property="og:image" content="{{ social_image.url(true, true) }}">{% endif %}
+  <meta property="og:site_name" content="{{ site_title|e }}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e8e2d4">
+  <link rel="icon" type="{{ favicon_type }}" href="{{ favicon_url }}">
+  {% if apple_icon_file %}<link rel="apple-touch-icon" href="{{ url('theme://images/favicon/' ~ apple_icon_file) }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% do assets.addCss('theme://css/theme.css', 100) %}
+  {{ assets.css()|raw }}
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="{{ base_url_absolute }}" aria-label="{{ site_title|e }}, home">{% if logo_file %}<img class="wordmark-image" src="{{ url('theme://images/logo/' ~ logo_file) }}" alt="{{ site_title|e }}">{% else %}{{ site_title|e }}<span class="wordmark-mark" aria-hidden="true"></span>{% endif %}</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ base_url_absolute }}{{ journal_url }}">{{ journal_label|e }}</a>
+      {% if cta_label and cta_url %}<a class="nav-cta" href="{{ cta_url|e }}">{{ cta_label|e }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </nav>
+  </header>
+  {% block body %}{% endblock %}
+  <footer class="site-footer">
+    <a class="footer-brand" href="{{ base_url_absolute }}">{% if logo_file %}<img class="footer-logo-image" src="{{ url('theme://images/logo/' ~ logo_file) }}" alt="{{ site_title|e }}">{% else %}{{ site_title|e }}<span aria-hidden="true">.</span>{% endif %}</a>
+    <p>{{ footer_note|e }}</p>
+    <a href="{{ base_url_absolute }}{{ journal_url }}">{{ journal_label|e }} <span aria-hidden="true">↗</span></a>
+  </footer>
+  {% do assets.addJs('theme://js/site.js', {group:'bottom'}) %}
+  {{ assets.js('bottom')|raw }}
+</body>
+</html>

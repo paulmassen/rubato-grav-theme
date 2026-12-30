@@ -1,0 +1,30 @@
+title: Article
+'@extends': default
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.category:
+              type: text
+              label: Category
+              help: Shown above the title and on article cards; leave blank to show “Article”.
+            header.summary:
+              type: textarea
+              label: Summary
+              help: Shown on the article card and below its title; leave blank to generate an excerpt from the content.
+              rows: 3
+            header.cover:
+              type: filepicker
+              preview_images: true
+              label: Cover image
+              help: Choose an image uploaded in the Content tab; it appears on the article card and at the top of the article.
+            header.image_caption:
+              type: text
+              label: Image caption
+              help: Shown below the cover image; leave blank to hide the caption.
+            header.author:
+              type: text
+              label: Author
+              help: Shown below the article summary; leave blank to hide the byline.

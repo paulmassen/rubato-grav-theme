@@ -1,0 +1,11 @@
+enabled: true
+production-mode: true
+brand_name: ''
+journal_url: /blog
+journal_label: Journal
+header_cta_label: ''
+header_cta_url: ''
+footer_note: 'A space for ideas, stories and discoveries.'
+custom_logo: []
+custom_favicon: []
+apple_touch_icon: []

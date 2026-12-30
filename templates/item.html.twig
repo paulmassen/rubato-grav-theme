@@ -1,0 +1,17 @@
+{% extends 'partials/base.html.twig' %}
+{% set cover = page.media[page.header.cover]|default(page.media.images|first) %}
+{% set journal_url = page.parent.url|default(base_url_absolute ~ (theme_var('journal_url')|default('/blog'))) %}
+{% block body %}
+<main id="content" class="page-shell article-page">
+  <a class="back-link" href="{{ journal_url }}"><span aria-hidden="true">←</span> Back to the journal</a>
+  <header class="article-header">
+    <div class="eyebrow"><span>{{ page.header.category|default('Article')|e }}</span><span aria-hidden="true">/</span><time datetime="{{ page.date|date('Y-m-d') }}">{{ page.date|date('M j, Y') }}</time></div>
+    <h1>{{ page.title|e }}</h1>
+    {% if page.header.summary %}<p class="article-deck">{{ page.header.summary|e }}</p>{% endif %}
+    {% if page.header.author %}<p class="article-byline">By {{ page.header.author|e }}</p>{% endif %}
+  </header>
+  {% if cover %}<figure class="article-hero-image">{{ cover.html(page.title, page.title, 'fetchpriority="high"')|raw }}{% if page.header.image_caption %}<figcaption>{{ page.header.image_caption|e }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="article-layout"><aside class="article-side"><span class="side-mark" aria-hidden="true">/—</span><span>{{ page.date|date('M j, Y') }}</span></aside><article class="prose">{{ page.content|raw }}</article></div>
+  <nav class="article-end"><a href="{{ journal_url }}">← All articles</a>{% if theme_var('header_cta_label') and theme_var('header_cta_url') %}<a href="{{ theme_var('header_cta_url')|e }}">{{ theme_var('header_cta_label')|e }} ↗</a>{% endif %}</nav>
+</main>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% set cover = article.media[article.header.cover]|default(article.media.images|first) %}
+<article class="article-card{% if featured %} article-card-featured{% endif %}">
+  <a class="card-link" href="{{ article.url }}">
+    <div class="card-image{% if not cover %} card-image-empty{% endif %}">
+      {% if cover %}{{ cover.cropResize(featured ? 1200 : 760, featured ? 720 : 500).html(article.title, article.title, 'loading="lazy"')|raw }}{% else %}<span class="image-note">Journal / {{ article.header.category|default('Journal')|e }}</span>{% endif %}
+      {% if featured %}<span class="featured-stamp">Featured</span>{% endif %}
+    </div>
+    <div class="card-copy">
+      <div class="eyebrow"><span>{{ article.header.category|default('Journal')|e }}</span><span aria-hidden="true">/</span><time datetime="{{ article.date|date('Y-m-d') }}">{{ article.date|date('M j, Y') }}</time></div>
+      <h2>{{ article.title|e }}</h2>
+      <p>{{ article.header.summary|default(article.summary(30, true)|striptags)|e }}</p>
+      <span class="read-link">Read article <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</article>
